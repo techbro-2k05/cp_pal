@@ -8,7 +8,8 @@ export type PlatformAttemptFields = Pick<
 >;
 
 export async function listAttempts(problemId: string): Promise<Attempt[]> {
-  return db.attempts.where('problemId').equals(problemId).reverse().sortBy('occurredAt');
+  const rows = await db.attempts.where('problemId').equals(problemId).toArray();
+  return rows.sort((a, b) => b.occurredAt - a.occurredAt);
 }
 
 export async function getAttempt(id: string): Promise<Attempt | undefined> {
@@ -104,7 +105,7 @@ export async function upsertPlatformFields(
     ...fields,
   };
   await db.attempts.add(created);
-  return { attempt: created, verdictChangedToAc: fields.outcome === 'AC' };
+  return { attempt: created, verdictChangedToAc: false };
 }
 
 export async function problemHasFailedAttempt(problemId: string): Promise<boolean> {

@@ -136,10 +136,6 @@ export async function syncCodeforces(force: boolean): Promise<SyncReport> {
       await putSyncState(state);
       break;
     }
-    if (state.initialImportComplete && reachedKnownFinal) {
-      await putSyncState(state);
-      break;
-    }
     from += PAGE_SIZE;
     await putSyncState(state);
   }
